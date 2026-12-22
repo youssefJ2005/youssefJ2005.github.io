@@ -1,5 +1,5 @@
 # Site personnel de Youssef Jemai
 
-Site statique de présentation. À publier depuis le dépôt GitHub Pages `youssefJ2005.github.io` sur `youssefjemai.fr`.
+Site statique multi-page publié depuis le dépôt GitHub Pages `youssefJ2005.github.io` sur `youssefjemai.fr`.
 
-Le contenu biographique reste limité aux faits documentés : études en robotique à Polytech Nice Sophia, Université Côte d’Azur, et projet ROB3.
+Pages : accueil, parcours, projets et contact. Le menu mobile s’ouvre avec le bouton en haut de page. Le contenu biographique se limite aux faits documentés : études en robotique à Polytech Nice Sophia, Université Côte d’Azur, et projet ROB3.
