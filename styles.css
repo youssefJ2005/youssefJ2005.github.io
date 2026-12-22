@@ -10,3 +10,22 @@
 .reveal-on-scroll.is-visible{opacity:1;transform:translateY(0)}
 @keyframes mark-drift{from{transform:translateY(0)}to{transform:translateY(-8px)}}
 @media(prefers-reduced-motion:reduce){.reveal-on-scroll{opacity:1;transform:none;transition:none}.hero-side span:first-child{animation:none}.pill,.header-cta,.contact-options a,.project-panel,.timeline article{transition:none}}
+
+/* Shared, tactile button scale and explicit interaction states. */
+:root{scrollbar-gutter:stable}html{overflow-x:clip}body{overflow-x:clip}
+button,.pill,.quiet-link,.inline-link,.header-cta,.site-nav a,.contact-options a{touch-action:manipulation}
+.pill,.header-cta,.menu-toggle,.site-nav a,.contact-options a{min-height:44px}
+.pill,.header-cta{font-size:15px;font-weight:600;line-height:1.2;padding:11px 22px;gap:8px;justify-content:center}
+.quiet-link,.inline-link{min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:500}
+.site-nav a{display:inline-flex;align-items:center;font-size:15px;font-weight:500}
+.menu-toggle{width:44px;height:44px}
+a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+a:active,button:active{transform:translateY(0) scale(.97);transition-duration:90ms}
+@media(hover:hover) and (pointer:fine){.pill:hover,.header-cta:hover,.contact-options a:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 8px 20px rgba(0,0,0,.14);transition:transform 180ms cubic-bezier(.22,1,.36,1),background-color 180ms,border-color 180ms,box-shadow 180ms}.pill:hover{background:#fff}.header-cta:hover{background:#3d3d3d}.site-nav a:hover,.quiet-link:hover,.inline-link:hover{opacity:.78}}
+.contact-options a[aria-current="page"],.site-nav a[aria-current="page"]{font-weight:700;text-decoration-thickness:2px}
+.hero-stagger{opacity:0;transform:translateY(20px);animation:hero-arrive 520ms cubic-bezier(.22,1,.36,1) forwards;animation-delay:var(--stagger,0ms)}
+@keyframes hero-arrive{to{opacity:1;transform:translateY(0)}}
+@media(min-width:768px) and (max-width:1023px){.site-header{padding-inline:5vw;gap:16px}.site-nav{gap:18px}.home-hero{padding-inline:7vw}.project-feature,.home-section{padding-inline:7vw}}
+@media(max-width:767px){.pill,.contact-options a{width:100%;min-height:48px;font-size:16px;padding:12px 22px}.actions{gap:12px}.quiet-link{justify-content:center}.header-cta{min-height:48px;width:auto;font-size:14px;padding:10px 14px}.site-nav a{min-height:48px}.contact-options a{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){.hero-stagger{opacity:1;transform:none;animation:none}}
+@view-transition{navigation:auto}

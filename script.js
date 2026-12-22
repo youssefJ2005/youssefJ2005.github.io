@@ -1,6 +1,6 @@
 document.documentElement.classList.add('js-ready');
 const toggle=document.querySelector('.menu-toggle');const nav=document.querySelector('.site-nav');
-if(toggle&&nav){const close=()=>{toggle.setAttribute('aria-expanded','false');toggle.classList.remove('menu-open');nav.classList.remove('is-open');toggle.querySelector('.sr-only').textContent='Ouvrir le menu'};toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));toggle.classList.toggle('menu-open',open);nav.classList.toggle('is-open',open);toggle.querySelector('.sr-only').textContent=open?'Fermer le menu':'Ouvrir le menu'});nav.addEventListener('click',e=>{if(e.target.closest('a'))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.addEventListener('click',e=>{if(!nav.contains(e.target)&&!toggle.contains(e.target))close()})}
+if(toggle&&nav){const close=()=>{toggle.setAttribute('aria-expanded','false');toggle.classList.remove('menu-open');nav.classList.remove('is-open');toggle.querySelector('.sr-only').textContent='Ouvrir le menu'};toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));toggle.classList.toggle('menu-open',open);nav.classList.toggle('is-open',open);toggle.querySelector('.sr-only').textContent=open?'Fermer le menu':'Ouvrir le menu'});nav.addEventListener('click',e=>{if(e.target.closest('a'))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true'){close();toggle.focus()}});document.addEventListener('click',e=>{if(!nav.contains(e.target)&&!toggle.contains(e.target))close()})}
 
 // Reveal page sections as they enter view; content remains visible without JS.
 const revealTargets = document.querySelectorAll('main > section, .timeline article, .project-panel, .contact-options a');
@@ -19,3 +19,6 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
   }, { threshold: 0.12, rootMargin: '0px 0px -28px 0px' });
   revealTargets.forEach(element => revealObserver.observe(element));
 }
+
+const personalHeroItems = document.querySelectorAll('.home-hero .eyebrow, .home-hero h1, .home-hero .intro, .home-hero .actions, .home-hero .hero-index');
+personalHeroItems.forEach((element, index) => { element.classList.add('hero-stagger'); element.style.setProperty('--stagger', `${index * 75}ms`); });
