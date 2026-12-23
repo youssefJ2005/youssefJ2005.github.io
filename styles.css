@@ -38,7 +38,19 @@ a:active,button:active{transform:translateY(0) scale(.97);transition-duration:90
 
 @media(max-width:767px){.reveal-on-scroll{transform:translateY(8px);transition-duration:280ms;transition-delay:0ms!important}}
 
-/* Word-by-word entrance is purely visual; the parent keeps a single accessible label. */
-.words-ready .word-reveal{display:inline-block;opacity:0;transform:translateY(10px);transition:opacity 360ms ease,transform 360ms cubic-bezier(.22,1,.36,1);transition-delay:var(--word-delay,0ms)}.words-ready.is-visible .word-reveal{opacity:1;transform:translateY(0)}
-@media(max-width:767px){.words-ready .word-reveal{transform:translateY(5px);transition-duration:260ms;transition-delay:calc(var(--word-delay,0ms)/2)}}
-@media(prefers-reduced-motion:reduce){.words-ready .word-reveal{opacity:1;transform:none;transition:none}}
+.words-ready .word-reveal{display:inline-block;animation:word-arrive 320ms cubic-bezier(.22,1,.36,1) var(--word-delay,0ms) backwards}
+@keyframes word-arrive{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.words-ready .word-reveal{animation:none}}
+
+.skip-link{position:fixed;left:16px;top:-60px;z-index:20;background:#f1f1f1;color:#151515;padding:12px 18px;border-radius:8px;font-weight:700}.skip-link:focus{top:12px;color:#151515}
+html{scroll-padding-top:84px}
+.header-cta{display:inline-flex;align-items:center}
+.home-hero h1,.inner-page h1{letter-spacing:-.055em}.project-feature h2,.project-panel h2{letter-spacing:-.045em}.home-section h2{letter-spacing:-.04em}
+.home-hero h1,.inner-page h1{line-height:1.02}
+.eyebrow,.timeline-mark,.project-side,.hero-index,.hero-side,.contact-options span{font-size:12px}
+.site-footer,.small-note,.project-tags span{font-size:14px}.back-link{display:inline-flex;align-items:center;min-height:44px;font-size:14px;margin-bottom:14px}
+.contact-options strong{font-size:16px}.contact-options b{font-size:14px}
+.site-footer a{display:inline-flex;align-items:center;min-height:44px}
+@media(min-width:1024px){.home-hero,.home-section,.project-feature{padding-inline:7vw}.home-hero{min-height:min(650px,calc(100vh - 72px));padding-block:60px 50px}}
+@media(max-width:767px){.inner-page h1{font-size:clamp(42px,12vw,72px)}.site-footer{gap:8px 15px}}
+.home-hero h1 .word-reveal{color:inherit}

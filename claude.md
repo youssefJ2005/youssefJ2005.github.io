@@ -16,3 +16,4 @@
 - Palette gris charbon et niveaux de gris; fond plus clair qu’un noir presque pur.
 - Navigation visible sur ordinateur et menu ouvrable au clavier sur mobile; Échap et clic sur un lien ferment le menu.
 - Pages responsive, focus visible et préférences de mouvement réduit respectées.
+- Vouvoiement partout; flèches : → page du site, ↗ autre site.

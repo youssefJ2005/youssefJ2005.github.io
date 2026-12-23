@@ -20,21 +20,21 @@ function addWordReveal(heading) {
         const word = document.createElement('span');
         word.className = 'word-reveal';
         word.setAttribute('aria-hidden', 'true');
-        word.style.setProperty('--word-delay', `${Math.min(wordIndex++, 8) * 55}ms`);
+        word.style.setProperty('--word-delay', `${Math.min(wordIndex++, 8) * 35}ms`);
         word.textContent = part;
         fragment.append(word);
       }
     });
     node.replaceWith(fragment);
   });
-  heading.classList.add('words-prepared');
+  heading.classList.add('words-ready');
 }
 document.querySelectorAll('.home-hero h1').forEach(addWordReveal);
 
 // Reveal individual steps and page sections. Observer plus viewport fallback prevents hidden content.
 const revealTargets = document.querySelectorAll('main > section, .timeline article, .project-panel, .contact-options a');
 const stepTargets = document.querySelectorAll('.step-card');
-const allRevealTargets = [...revealTargets, ...stepTargets, ...document.querySelectorAll('.words-prepared')];
+const allRevealTargets = [...revealTargets, ...stepTargets];
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const smallScreen = window.matchMedia('(max-width: 767px)').matches;
 if ('IntersectionObserver' in window && !reducedMotion) {
@@ -42,8 +42,10 @@ if ('IntersectionObserver' in window && !reducedMotion) {
     element.classList.add('reveal-on-scroll');
     element.style.setProperty('--reveal-delay', `${smallScreen ? (index % 2) * 40 : (index % 4) * 80}ms`);
   });
-  document.querySelectorAll('.words-prepared').forEach(heading => heading.classList.add('words-ready'));
-  const makeVisible = element => element.classList.add('is-visible');
+  const makeVisible = element => {
+    element.classList.add('is-visible');
+    setTimeout(() => element.classList.remove('reveal-on-scroll', 'is-visible'), 1000);
+  };
   const revealObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) { makeVisible(entry.target); revealObserver.unobserve(entry.target); }
@@ -53,7 +55,7 @@ if ('IntersectionObserver' in window && !reducedMotion) {
   const revealVisibleNow = () => {
     const viewportHeight = window.innerHeight;
     allRevealTargets.forEach(element => {
-      if (element.classList.contains('is-visible')) return;
+      if (!element.classList.contains('reveal-on-scroll') || element.classList.contains('is-visible')) return;
       const rect = element.getBoundingClientRect();
       const visible = Math.min(rect.bottom, viewportHeight) - Math.max(rect.top, 0);
       if (visible > 0 && visible / Math.max(rect.height, 1) >= 0.12) makeVisible(element);
@@ -67,10 +69,9 @@ if ('IntersectionObserver' in window && !reducedMotion) {
   window.addEventListener('hashchange', revealVisibleNow);
 } else {
   allRevealTargets.forEach(element => element.classList.add('is-visible'));
-  document.querySelectorAll('.words-prepared').forEach(heading => heading.classList.add('words-ready', 'is-visible'));
 }
 
-const personalHeroItems = document.querySelectorAll('.home-hero .eyebrow, .home-hero h1, .home-hero .intro, .home-hero .actions, .home-hero .hero-index');
+const personalHeroItems = document.querySelectorAll('.home-hero .eyebrow, .home-hero .intro, .home-hero .actions, .home-hero .hero-index');
 personalHeroItems.forEach((element, index) => { element.classList.add('hero-stagger'); element.style.setProperty('--stagger', `${index * 60}ms`); });
 
 const glassHeader = document.querySelector('.site-header, .bar');
